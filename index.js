@@ -2,6 +2,7 @@
 let container = document.querySelector(".container");
 let btn = document.querySelector("#btn");
 let containerWidth = container.clientWidth;
+
 function createGrid() {
     let number = Number(prompt("Enter the Number"));
     if (number > 100) {
@@ -17,11 +18,22 @@ function createGrid() {
             let elemWidthHeight = containerWidth / number;
             elem.style.width = `${elemWidthHeight}px`;
             elem.style.height = `${elemWidthHeight}px`;
+            elem.style.cursor = "pointer";
             rowSec.appendChild(elem);
             elem.addEventListener("mouseover", (e) => {
                 e.target.style.backgroundColor = `rgb(${Math.floor(Math.random() * 255) + 1},${Math.floor(Math.random() * 255) + 1},${Math.floor(Math.random() * 255) + 1})`;
-                e.target.style.cursor = "pointer";
-            });
+            },{once:true});
+
+            let count = 0;
+
+            elem.addEventListener("mouseover",(e)=>{
+                if(count<10){
+                    count++;
+                    e.target.style.opacity = count/10;
+                    console.log(count);
+                }
+
+            })
         }
 
         container.appendChild(rowSec);
